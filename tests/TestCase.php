@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Schema;
@@ -32,12 +33,14 @@ abstract class TestCase extends BaseTestCase
                 $table->timestamps();
             });
         }
+
+        $this->artisan('migrate'); // tabel wh_* (users sudah ada di atas)
     }
 
     /** Buat user di tabel tiruan POS (password: "password"). */
-    protected function makeUser(array $attrs = []): \App\Models\User
+    protected function makeUser(array $attrs = []): User
     {
-        return \App\Models\User::forceCreate($attrs + [
+        return User::forceCreate($attrs + [
             'store_id' => 1,
             'name' => 'Demo User',
             'branch_name' => null,

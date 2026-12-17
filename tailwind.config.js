@@ -11,6 +11,13 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                terra: {
+                    50: '#fff4ee', 100: '#ffe5d5', 200: '#fecaaa', 300: '#fda574',
+                    400: '#fb773c', 500: '#f35a1a', 600: '#e4430f', 700: '#bd3110',
+                    800: '#962916', 900: '#792515',
+                },
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
