@@ -47,7 +47,11 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        // Hanya Owner (branch_name NULL & aktif) yang boleh login. Tanpa "remember me"
+        // agar aplikasi ini tidak pernah menulis remember_token ke tabel users milik POS.
+        $credentials = $this->only('email', 'password') + ['branch_name' => null, 'is_active' => 1];
+
+        if (! Auth::attempt($credentials, false)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
