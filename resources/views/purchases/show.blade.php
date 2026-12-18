@@ -31,7 +31,7 @@
             @csrf
             <h2 class="font-semibold">Bayar / cicil hutang</h2>
             <div><x-input-label for="paid_date" value="Tanggal bayar" /><x-text-input id="paid_date" name="paid_date" type="date" class="mt-1 block w-full" :value="old('paid_date', \App\Support\Fmt::today())" required /></div>
-            <div><x-input-label for="amount" value="Nominal (Rp)" /><x-text-input id="amount" name="amount" type="number" min="1" :max="$purchase->outstanding" class="mt-1 block w-full" :value="old('amount')" required /></div>
+            <div><x-input-label for="amount" value="Nominal (Rp)" /><x-text-input id="amount" name="amount" type="text" x-data x-rupiah :value="\App\Support\Fmt::digits(old('amount'))" :placeholder="'maks. '.number_format($purchase->outstanding, 0, ',', '.')" class="mt-1 block w-full" required /></div>
             <div><x-input-label for="note" value="Catatan" /><x-text-input id="note" name="note" class="mt-1 block w-full" :value="old('note')" /></div>
             <x-primary-button>Catat Pembayaran</x-primary-button>
         </form>

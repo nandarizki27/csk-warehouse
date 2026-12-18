@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CartDailyController;
 use App\Http\Controllers\ClosingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistributionController;
@@ -15,6 +16,7 @@ Route::redirect('/', '/dashboard');
 Route::middleware(['auth', 'owner'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
+    Route::get('carts/{cart}/daily', CartDailyController::class)->name('carts.daily');
     Route::resource('carts', CartController::class)->only(['index', 'edit', 'update']);
 
     Route::resource('purchases', PotatoPurchaseController::class)->only(['index', 'create', 'store', 'show']);

@@ -20,7 +20,7 @@
             <tbody>
             @foreach ($rows as $r)
                 <tr class="border-t border-gray-100">
-                    <td class="px-5 py-3 font-bold">{{ $r->cart->code }} @unless($r->cart->is_active)<x-badge status="inactive" />@endunless</td>
+                    <td class="px-5 py-3 font-bold"><a class="hover:underline" href="{{ route('carts.daily', [$r->cart, 'date' => $date]) }}">{{ $r->cart->code }}</a> @unless($r->cart->is_active)<x-badge status="inactive" />@endunless</td>
                     <td>{{ Fmt::kg($r->cart->daily_quota_kg) }}</td>
                     <td>{{ $r->hasMorning ? Fmt::kg($r->morning) : '—' }}</td>
                     <td>{{ $r->topup > 0 ? Fmt::kg($r->topup) : '—' }}</td>

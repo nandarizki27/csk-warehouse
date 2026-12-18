@@ -24,10 +24,11 @@ class ClosingService
 {
     /**
      * Posisi stok tiap gerobak pada $date (sebelum/sesudah closing).
+     * $all = sertakan juga gerobak nonaktif tanpa aktivitas.
      *
      * @return Collection<int, object>
      */
-    public function snapshot(string $date): Collection
+    public function snapshot(string $date, bool $all = false): Collection
     {
         $dists = DailyDistribution::whereDate('distribution_date', $date)->get()->groupBy('cart_id');
         $carries = LeftoverConsolidation::whereDate('target_date', $date)->get()->groupBy('target_cart_id');
@@ -52,7 +53,7 @@ class ClosingService
                 'unit_cost' => $poolKg > 0 ? $poolCost / $poolKg : 0.0,
                 'leftover' => $lefts->get($c->id),
             ];
-        })->filter(fn ($r) => $r->cart->is_active || $r->pool_kg > 0 || $r->leftover)->values();
+        })->filter(fn ($r) => $all || $r->cart->is_active || $r->pool_kg > 0 || $r->leftover)->values();
     }
 
     public function isClosed(string $date): bool

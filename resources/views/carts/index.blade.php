@@ -12,7 +12,7 @@
                     <td class="text-gray-600">{{ $c->user?->branch_name ?? '—' }} <span class="text-xs text-gray-400">(user #{{ $c->user_id }})</span></td>
                     <td>{{ \App\Support\Fmt::kg($c->daily_quota_kg) }}</td>
                     <td><x-badge :status="$c->is_active ? 'active' : 'inactive'" /></td>
-                    <td class="pr-5 text-right"><a href="{{ route('carts.edit', $c) }}" class="font-semibold text-terra-700 hover:underline">Edit</a></td>
+                    <td class="pr-5 text-right"><a href="{{ route('carts.daily', $c) }}" class="font-semibold text-terra-700 hover:underline">Rincian</a> <span class="text-gray-300">·</span> <a href="{{ route('carts.edit', $c) }}" class="font-semibold text-terra-700 hover:underline">Edit</a></td>
                 </tr>
             @endforeach
             </tbody>

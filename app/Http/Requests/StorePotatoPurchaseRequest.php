@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Fmt;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StorePotatoPurchaseRequest extends FormRequest
@@ -9,6 +10,11 @@ class StorePotatoPurchaseRequest extends FormRequest
     public function authorize(): bool
     {
         return true; // dijaga middleware owner
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['price_per_kg' => Fmt::digits($this->input('price_per_kg'))]);
     }
 
     public function rules(): array

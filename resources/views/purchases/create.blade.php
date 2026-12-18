@@ -1,6 +1,6 @@
 <x-app-layout title="Kulakan Baru" subtitle="Setiap kulakan menjadi 1 batch stok FIFO">
     <form method="POST" action="{{ route('purchases.store') }}"
-          x-data="{ type: '{{ old('type', 'weekly') }}', pay: '{{ old('payment_type', 'credit') }}', qty: {{ (float) old('qty_kg', 700) }}, price: {{ (int) old('price_per_kg', 0) }},
+          x-data="{ type: '{{ old('type', 'weekly') }}', pay: '{{ old('payment_type', 'credit') }}', qty: {{ (float) old('qty_kg', 700) }}, price: {{ (int) \App\Support\Fmt::digits(old('price_per_kg', 0)) }},
                     get total() { return Math.round(this.qty * this.price) } }"
           class="max-w-2xl space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         @csrf
@@ -26,7 +26,7 @@
             </div>
             <div>
                 <x-input-label for="price_per_kg" value="Harga per kg (Rp)" />
-                <x-text-input id="price_per_kg" name="price_per_kg" type="number" min="1" x-model.number="price" class="mt-1 block w-full" required />
+                <x-text-input id="price_per_kg" name="price_per_kg" type="text" x-rupiah @rupiah-input="price = $event.detail.raw" :value="\App\Support\Fmt::digits(old('price_per_kg'))" placeholder="12.500" class="mt-1 block w-full" required />
             </div>
             <div>
                 <x-input-label for="payment_type" value="Pembayaran" />

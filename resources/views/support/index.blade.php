@@ -24,7 +24,7 @@
                         @foreach ($units as $u)<option @selected(old('unit') === $u)>{{ $u }}</option>@endforeach
                     </select></div>
             </div>
-            <div><x-input-label for="total_cost" value="Biaya modal (Rp)" /><x-text-input id="total_cost" name="total_cost" type="number" min="0" class="mt-1 block w-full" :value="old('total_cost')" required /></div>
+            <div><x-input-label for="total_cost" value="Biaya modal (Rp)" /><x-text-input id="total_cost" name="total_cost" type="text" x-data x-rupiah :value="\App\Support\Fmt::digits(old('total_cost'))" placeholder="45.000" class="mt-1 block w-full" required /></div>
             <x-primary-button>Simpan</x-primary-button>
         </form>
 

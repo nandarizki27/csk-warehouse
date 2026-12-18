@@ -36,7 +36,7 @@
             <tbody>
             @foreach ($rows as $r)
                 <tr class="border-t border-gray-100">
-                    <td class="px-5 py-3 font-bold">{{ $r->cart->code }} <span class="font-normal text-gray-400">{{ $r->cart->user?->branch_name }}</span></td>
+                    <td class="px-5 py-3 font-bold">@if($from === $to)<a class="hover:underline" href="{{ route('carts.daily', [$r->cart, 'date' => $from]) }}">{{ $r->cart->code }}</a>@else{{ $r->cart->code }}@endif <span class="font-normal text-gray-400">{{ $r->cart->user?->branch_name }}</span></td>
                     <td>{{ $r->trx }}</td>
                     <td>{{ Fmt::rp($r->cash) }}</td>
                     <td>{{ Fmt::rp($r->qris) }}</td>

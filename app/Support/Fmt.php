@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Carbon\Carbon;
+
 /** Helper format tampilan (rupiah, kg, tanggal bisnis WIB). */
 class Fmt
 {
@@ -23,5 +25,20 @@ class Fmt
     public static function today(): string
     {
         return now(self::TZ)->toDateString();
+    }
+
+    /** Normalisasi input nominal: "3.000.000" / "Rp 50.000" -> "3000000". Non-string dibiarkan. */
+    public static function digits(mixed $v): mixed
+    {
+        return is_string($v) ? preg_replace('/\D/', '', $v) : $v;
+    }
+
+    /** Rentang tanggal bisnis WIB [from 00:00, to 23:59:59] dalam UTC (kolom waktu POS disimpan UTC). */
+    public static function utcRange(string $from, string $to): array
+    {
+        return [
+            Carbon::parse($from, self::TZ)->startOfDay()->utc(),
+            Carbon::parse($to, self::TZ)->endOfDay()->utc(),
+        ];
     }
 }

@@ -65,6 +65,7 @@ abstract class TestCase extends BaseTestCase
             $t->id();
             $t->unsignedBigInteger('user_id');
             $t->integer('amount');
+            $t->string('description')->default('');
             $t->timestamp('created_at')->nullable();
         });
     }

@@ -32,6 +32,8 @@ class SupportMaterialController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $request->merge(['total_cost' => Fmt::digits($request->input('total_cost'))]);
+
         $data = $request->validate([
             'usage_date' => ['required', 'date_format:Y-m-d'],
             'cart_id' => ['required', 'exists:wh_carts,id'],
