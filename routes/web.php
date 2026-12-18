@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ClosingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistributionController;
 use App\Http\Controllers\PotatoPurchaseController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SupplierPaymentController;
 use App\Http\Controllers\SupportMaterialController;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +27,10 @@ Route::middleware(['auth', 'owner'])->group(function () {
     Route::get('support-materials', [SupportMaterialController::class, 'index'])->name('support.index');
     Route::post('support-materials', [SupportMaterialController::class, 'store'])->name('support.store');
     Route::delete('support-materials/{usage}', [SupportMaterialController::class, 'destroy'])->name('support.destroy');
+
+    Route::get('closing', [ClosingController::class, 'index'])->name('closing.index');
+    Route::post('closing', [ClosingController::class, 'store'])->name('closing.store');
+    Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 
     Route::get('debts', [SupplierPaymentController::class, 'index'])->name('debts.index');
 });

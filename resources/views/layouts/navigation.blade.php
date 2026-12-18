@@ -5,9 +5,10 @@
         ['purchases.index', 'Kulakan Kentang', 'purchases.*', 'M20 7l-8-4-8 4v10l8 4 8-4V7zM4 7l8 4m0 0l8-4m-8 4v10'],
         ['distributions.index', 'Distribusi Harian', 'distributions.*', 'M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01'],
         ['support.index', 'Bahan Pendukung', 'support.*', 'M9 3h6v4l3 12a1 1 0 01-1 1H7a1 1 0 01-1-1L9 7V3z'],
+        ['closing.index', 'Closing & Sisa', 'closing.*', 'M5 13l4 4L19 7'],
+        ['reports.index', 'Laporan Laba Rugi', 'reports.*', 'M9 17v-6m4 6V7m4 10v-3M5 21h14a1 1 0 001-1V4a1 1 0 00-1-1H5a1 1 0 00-1 1v16a1 1 0 001 1z'],
         ['debts.index', 'Hutang Supplier', 'debts.*', 'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8V6m0 12v-2M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
     ];
-    $soon = ['Closing & Sisa', 'Laporan Laba Rugi'];
 @endphp
 <aside class="flex h-full w-64 shrink-0 flex-col border-r border-terra-100 bg-terra-50">
     <div class="flex items-center gap-3 px-5 py-5">
@@ -27,12 +28,6 @@
             </a>
         @endforeach
 
-        <div class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Segera hadir</div>
-        @foreach ($soon as $label)
-            <div class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-400 cursor-not-allowed">
-                <span class="h-5 w-5 rounded border border-dashed border-gray-300"></span>{{ $label }}
-            </div>
-        @endforeach
     </nav>
 
     <div class="border-t border-terra-100 p-4">

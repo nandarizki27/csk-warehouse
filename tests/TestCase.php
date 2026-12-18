@@ -49,4 +49,23 @@ abstract class TestCase extends BaseTestCase
             'is_active' => true,
         ]);
     }
+
+    /** Tiru tabel `orders` & `expenses` milik POS Irsan (hanya kolom yang dibaca laporan). */
+    protected function makePosTables(): void
+    {
+        Schema::create('orders', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('cashier_id');
+            $t->string('payment_method');
+            $t->string('status');
+            $t->unsignedBigInteger('total');
+            $t->timestamp('paid_at')->nullable();
+        });
+        Schema::create('expenses', function (Blueprint $t) {
+            $t->id();
+            $t->unsignedBigInteger('user_id');
+            $t->integer('amount');
+            $t->timestamp('created_at')->nullable();
+        });
+    }
 }
