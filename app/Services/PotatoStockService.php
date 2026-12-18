@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\InsufficientStockException;
 use App\Models\PotatoPurchase;
+use App\Models\StockAllocation;
 use App\Models\SupplierPayment;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -116,5 +117,21 @@ class PotatoStockService
         }
 
         return ['allocations' => $allocations, 'total_cost' => $total];
+    }
+
+    /**
+     * Kembalikan kg ke batch asalnya (pembatalan distribusi). Pasangan dari consume().
+     * HARUS dipanggil di dalam transaksi pemanggil.
+     *
+     * @param  iterable<StockAllocation>  $allocations
+     */
+    public function restore(iterable $allocations): void
+    {
+        foreach ($allocations as $a) {
+            $batch = PotatoPurchase::whereKey($a->potato_purchase_id)->lockForUpdate()->firstOrFail();
+            $batch->update([
+                'remaining_kg' => ((int) round($batch->remaining_kg * 100) + (int) round($a->qty_kg * 100)) / 100,
+            ]);
+        }
     }
 }
