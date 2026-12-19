@@ -33,8 +33,11 @@ class ReportService
         $carts = Cart::with('user')->orderBy('code')->get();
         $userIds = $carts->pluck('user_id');
 
+        // Waktu bayar = paid_at; bila POS lupa mengisinya, pakai created_at agar omzet tidak hilang diam-diam.
         $orders = PosOrder::whereIn('cashier_id', $userIds)->where('status', 'paid')
-            ->whereBetween('paid_at', [$utcStart, $utcEnd])
+            ->where(fn ($q) => $q
+                ->whereBetween('paid_at', [$utcStart, $utcEnd])
+                ->orWhere(fn ($q2) => $q2->whereNull('paid_at')->whereBetween('created_at', [$utcStart, $utcEnd])))
             ->selectRaw('cashier_id, payment_method, sum(total) as omzet, count(*) as trx')
             ->groupBy('cashier_id', 'payment_method')->get();
         $petty = PosExpense::whereIn('user_id', $userIds)->whereBetween('created_at', [$utcStart, $utcEnd])

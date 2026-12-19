@@ -60,6 +60,7 @@ abstract class TestCase extends BaseTestCase
             $t->string('status');
             $t->unsignedBigInteger('total');
             $t->timestamp('paid_at')->nullable();
+            $t->timestamp('created_at')->nullable();
         });
         Schema::create('expenses', function (Blueprint $t) {
             $t->id();
